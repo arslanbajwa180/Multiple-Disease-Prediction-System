@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | AI Disease Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 30px 16px;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #eff6ff, #f7faff, #eaf8f3);
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #172b4d;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 440px;
+            box-sizing: border-box;
+            padding: 36px;
+            background: white;
+            border: 1px solid #e2eaf3;
+            border-radius: 22px;
+            box-shadow: 0 20px 55px rgba(35, 65, 100, 0.12);
+        }
+
+        .auth-card h1 {
+            margin: 0 0 10px;
+            text-align: center;
+            font-size: 30px;
+        }
+
+        .auth-description {
+            margin: 0 0 26px;
+            text-align: center;
+            color: #6b7c93;
+            line-height: 1.6;
+        }
+
+        .auth-card label {
+            display: block;
+            margin: 16px 0 7px;
+            font-size: 14px;
+            font-weight: 650;
+        }
+
+        .auth-card input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px 14px;
+            border: 1px solid #d6e0ed;
+            border-radius: 10px;
+            background: #fbfdff;
+            font: inherit;
+            outline: none;
+        }
+
+        .auth-card input:focus {
+            border-color: #2877d4;
+            box-shadow: 0 0 0 3px rgba(40, 119, 212, 0.12);
+        }
+
+        .auth-card button {
+            width: 100%;
+            margin-top: 24px;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #2877d4, #1755b0);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .auth-card button:hover {
+            opacity: 0.93;
+        }
+
+        .auth-message {
+            padding: 12px;
+            margin: 16px 0;
+            border-radius: 9px;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .auth-error {
+            color: #a52828;
+            background: #fff0f0;
+            border: 1px solid #f2caca;
+        }
+
+        .auth-success {
+            color: #176b45;
+            background: #effaf4;
+            border: 1px solid #bde6ce;
+        }
+
+        .auth-footer {
+            margin-top: 22px;
+            text-align: center;
+            color: #65758b;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .auth-footer a {
+            color: #226bc2;
+            font-weight: 650;
+            text-decoration: none;
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="auth-card">
+        <h1>Create Account</h1>
+
+        <p class="auth-description">
+            Create your account to access your personal features.
+            Disease prediction remains available without login.
+        </p>
+
+        {% if error %}
+            <div class="auth-message auth-error" role="alert">
+                {{ error }}
+            </div>
+        {% endif %}
+
+
+
+        <form method="POST" action="{{ url_for('signup') }}">
+            <label for="name">Full Name</label>
+            <input
+                type="text"
+                id="name"
+                name="name"
+                autocomplete="name"
+                maxlength="100"
+                required
+            >
+
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                maxlength="254"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                autocomplete="new-password"
+                minlength="8"
+                required
+            >
+
+            <button type="submit">Create Account</button>
+        </form>
+
+        <div class="auth-footer">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Log in</a>
+            <br>
+            <a href="{{ url_for('home') }}">← Back to Home</a>
+        </div>
+    </main>
+</body>
+</html>

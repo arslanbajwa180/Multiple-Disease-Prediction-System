@@ -1,0 +1,156 @@
+
+
+.diabetes-page {
+    margin: 0;
+    min-height: 100vh;
+    padding: 40px 20px;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, #f0f7ff, #f8fbff 55%, #edf9f5);
+    color: #14243e;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.diabetes-page h1 {
+    max-width: 760px;
+    margin: 10px auto 12px;
+    text-align: center;
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 750;
+    letter-spacing: -1px;
+}
+
+.diabetes-page > p {
+    max-width: 650px;
+    margin: 0 auto 30px;
+    text-align: center;
+    color: #61718b;
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+.diabetes-page form {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 22px;
+    background: #ffffff;
+    border: 1px solid #e0eaf5;
+    border-radius: 22px;
+    box-shadow: 0 18px 50px rgba(40, 75, 120, 0.09);
+}
+
+.diabetes-page form label {
+    align-self: end;
+    margin-bottom: -7px;
+    color: #344762;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.diabetes-page form br {
+    display: none;
+}
+
+.diabetes-page form input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid #d7e2ef;
+    border-radius: 10px;
+    background: #fbfdff;
+    color: #14243e;
+    font: inherit;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.diabetes-page form input:focus {
+    border-color: #2877d4;
+    box-shadow: 0 0 0 3px rgba(40, 119, 212, 0.12);
+}
+
+.diabetes-page form button {
+    grid-column: 1 / -1;
+    margin-top: 12px;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #2678df, #1556b5);
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.diabetes-page form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(32, 100, 195, 0.22);
+}
+
+.diabetes-page > a {
+    display: block;
+    width: fit-content;
+    margin: 22px auto;
+    color: #246ac2;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.diabetes-page > a:hover {
+    text-decoration: underline;
+}
+
+.diabetes-page .result,
+.diabetes-page .error {
+    max-width: 620px;
+    box-sizing: border-box;
+    margin: 24px auto;
+    padding: 24px;
+    border-radius: 16px;
+    line-height: 1.7;
+}
+
+.diabetes-page .result.positive {
+    border: 1px solid #f0c6c6;
+    background: #fff5f5;
+}
+
+.diabetes-page .result.negative {
+    border: 1px solid #bce8d3;
+    background: #f0fbf5;
+}
+
+.diabetes-page .error {
+    border: 1px solid #f0c6c6;
+    background: #fff1f1;
+    color: #a52a2a;
+}
+
+.diabetes-page .result h2,
+.diabetes-page .result h3 {
+    margin-top: 0;
+}
+
+.diabetes-page .result li {
+    margin: 8px 0;
+}
+
+@media (max-width: 600px) {
+    .diabetes-page {
+        padding: 26px 14px;
+    }
+
+    .diabetes-page form {
+        grid-template-columns: 1fr;
+        padding: 22px;
+        gap: 10px;
+    }
+
+    .diabetes-page form button {
+        grid-column: auto;
+    }
+}

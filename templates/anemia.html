@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anemia Prediction | AI Health System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #0f766e;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            background: #fff;
+        }
+
+        .field input:focus,
+        .field select:focus {
+            outline: none;
+            border-color: #0f766e;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background: #0f766e;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #115e59;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            line-height: 1.7;
+        }
+
+        .error {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fef2f2;
+            color: #b91c1c;
+            border-radius: 8px;
+        }
+
+        .notice {
+            margin-top: 25px;
+            padding: 15px;
+            background: #fffbeb;
+            color: #92400e;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 22px;
+            color: #0f766e;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 15px;
+                padding: 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    {% include "_userbar.html" %}
+    <div class="container">
+
+        <div class="header">
+            <h1>Anemia Prediction</h1>
+            <p>Enter CBC (Complete Blood Count) test values for an educational AI-based anemia screening.</p>
+        </div>
+
+        <form method="POST" action="/anemia">
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="age">Age (years)</label>
+                    <input type="number" id="age" name="age" value="{{ request.form.get('age', '') }}"
+                           min="1" step="1" required>
+                </div>
+
+                <div class="field">
+                    <label for="sex">Sex</label>
+                    <select id="sex" name="sex" required>
+                        <option value="">Select sex</option>
+                        <option value="Male" {% if request.form.get('sex') == 'Male' %}selected{% endif %}>Male</option>
+                        <option value="Female" {% if request.form.get('sex') == 'Female' %}selected{% endif %}>Female</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="rbc">RBC (million/µL)</label>
+                    <input type="number" id="rbc" name="rbc" value="{{ request.form.get('rbc', '') }}"
+                           min="0" step="any" required>
+                </div>
+
+                <div class="field">
+                    <label for="pcv">PCV (%)</label>
+                    <input type="number" id="pcv" name="pcv" value="{{ request.form.get('pcv', '') }}"
+                           min="0" step="any" required>
+                </div>
+
+                <div class="field">
+                    <label for="mcv">MCV (fL)</label>
+                    <input type="number" id="mcv" name="mcv" value="{{ request.form.get('mcv', '') }}"
+                           min="0" step="any" required>
+                </div>
+
+                <div class="field">
+                    <label for="mch">MCH (pg)</label>
+                    <input type="number" id="mch" name="mch" value="{{ request.form.get('mch', '') }}"
+                           min="0" step="any" required>
+                </div>
+
+                <div class="field">
+                    <label for="mchc">MCHC (g/dL)</label>
+                    <input type="number" id="mchc" name="mchc" value="{{ request.form.get('mchc', '') }}"
+                           min="0" step="any" required>
+                </div>
+
+                <div class="field">
+                    <label for="rdw">RDW (%)</label>
+                    <input type="number" id="rdw" name="rdw" value="{{ request.form.get('rdw', '') }}"
+                           min="0" step="any" required>
+                </div>
+
+                <div class="field">
+                    <label for="tlc">TLC (cells/µL)</label>
+                    <input type="number" id="tlc" name="tlc" value="{{ request.form.get('tlc', '') }}"
+                           min="0" step="any" required>
+                </div>
+
+                <div class="field">
+                    <label for="plt">Platelets (PLT /mm³)</label>
+                    <input type="number" id="plt" name="plt" value="{{ request.form.get('plt', '') }}"
+                           min="0" step="any" required>
+                </div>
+
+                <div class="field">
+                    <label for="hgb">Hemoglobin (HGB, g/dL)</label>
+                    <input type="number" id="hgb" name="hgb" value="{{ request.form.get('hgb', '') }}"
+                           min="0" step="any" required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Predict Anemia
+            </button>
+        </form>
+
+        {% if error %}
+            <div class="error">
+                <strong>Error:</strong> {{ error }}
+            </div>
+        {% endif %}
+
+        {% if prediction is not none %}
+            <div class="result">
+                <h2>Prediction Result</h2>
+                <p>
+                    <strong>Model output:</strong>
+                    {{ prediction }}
+                </p>
+                <p>
+                    <strong>Model confidence:</strong>
+                    {{ confidence }}%
+                </p>
+                {% include "_recommendations.html" %}
+            </div>
+        {% endif %}
+
+
+        <a href="/" class="back-link">← Back to Home</a>
+
+    </div>
+
+    <section class="report-upload" style="margin:28px auto 18px;max-width:720px;padding:20px;border:1px solid #d5dce5;border-radius:12px;background:#f8fafc;">
+        <h2>Or Upload Medical Report</h2>
+        <p>Upload a clear JPG, PNG, or PDF report. The system will extract readable values and predict only when all required model inputs are available.</p>
+        <form method="POST" action="/upload-report/anemia" enctype="multipart/form-data">
+            <label for="report_file_anemia">Choose report file</label><br>
+            <input id="report_file_anemia" type="file" name="report_file" accept=".jpg,.jpeg,.png,.pdf, image/jpeg,image/png,application/pdf" required>
+            <button type="submit" style="margin-top:12px;padding:10px 16px;cursor:pointer;">Analyze Report</button>
+        </form>
+        <small>Maximum file size: 15 MB. Please verify extracted values.</small>
+    </section>
+
+</body>
+</html>

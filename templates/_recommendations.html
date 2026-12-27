@@ -1,0 +1,17 @@
+{# Shared result footer (DF-08): precautions/recommendations + disclaimer. #}
+{% if recommendations %}
+    <div class="recommendations" style="text-align:left;margin-top:12px;">
+        <h3>{{ recommendations[0] }}</h3>
+        <ul>
+            {% for item in recommendations[1] %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+    </div>
+{% endif %}
+<p class="disclaimer" style="font-size:13px;margin-top:10px;">
+    This result is an AI screening estimate, not a confirmed medical diagnosis.
+    Please consult a qualified healthcare professional.
+    <a href="{{ url_for('directory') }}">Find a hospital &rarr;</a>
+</p>
+{% if current_user %}
+    <p style="font-size:13px;">Saved to your <a href="{{ url_for('history') }}">prediction history</a>.</p>
+{% endif %}

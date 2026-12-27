@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor & Hospital Directory | AI Health</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header class="topbar">
+        <a href="{{ url_for('home') }}" class="brand">
+            <span class="brand-icon">✚</span>
+            <span>AI Health<span class="brand-dot">.</span></span>
+        </a>
+
+        <a href="{{ url_for('home') }}" class="primary-button">
+            ← Back to Home
+        </a>
+    </header>
+    {% include "_userbar.html" %}
+
+    <main class="dashboard">
+
+
+        <section class="section-heading">
+            <div>
+                <span class="eyebrow">HEALTHCARE DIRECTORY</span>
+                <h2>Hospitals in Lahore</h2>
+                <p>Hospital contact information and official websites.</p>
+            </div>
+            <span class="tool-count">03 HOSPITALS</span>
+        </section>
+
+        
+        <div style="margin-bottom: 24px;">
+            <input
+                type="text"
+                id="hospitalSearch"
+                placeholder="Search hospitals in Lahore..."
+                aria-label="Search hospitals"
+                style="width: 100%; max-width: 500px; padding: 14px;
+                    border: 1px solid #dbe4ee; border-radius: 10px;
+                    font-size: 16px; box-sizing: border-box;">
+        </div>
+
+
+        <section class="disease-grid">
+
+            <div class="disease-card">
+                <div class="card-top">
+                    <span class="disease-icon">✚</span>
+                </div>
+                <h3>Mayo Hospital</h3>
+                <p>Hospital Road, Anarkali, Lahore</p>
+                <p><strong>Phone:</strong> 042-99211127</p>
+                <a class="card-link"
+                href="https://www.mayohospital.gop.pk/"
+                target="_blank" rel="noopener noreferrer">
+                    Official Website →
+                </a>
+            </div>
+
+            <div class="disease-card">
+                <div class="card-top">
+                    <span class="disease-icon">✚</span>
+                </div>
+                <h3>Jinnah Hospital</h3>
+                <p>Allama Shabbir Ahmed Usmani Road, Lahore</p>
+                <p><strong>Phone:</strong> 042-99231480</p>
+                <a class="card-link"
+                href="https://aimc.edu.pk/jinnah-hospital-lahore-1/"
+                target="_blank" rel="noopener noreferrer">
+                    Official Website →
+                </a>
+            </div>
+
+            <div class="disease-card">
+                <div class="card-top">
+                    <span class="disease-icon">✚</span>
+                </div>
+                <h3>Lahore General Hospital</h3>
+                <p>Ferozepur Road, Lahore</p>
+                <p><strong>Phone:</strong> 042-99264092–98</p>
+                <a class="card-link"
+                href="https://lgh.org.pk/contacts.php"
+                target="_blank" rel="noopener noreferrer">
+                    Official Website →
+                </a>
+            </div>
+
+        </section>
+
+    <section class="notice">
+        <span class="notice-icon">ⓘ</span>
+        <div>
+            <strong>Important information</strong>
+            <p>
+                Contact numbers and services may change.
+                Please verify details through the official
+                hospital website before visiting.
+                This directory is for informational purposes only.
+            </p>
+        </div>
+    </section>
+
+
+    </main>
+
+    <footer class="footer">
+        <span>AI Health · Healthcare Directory</span>
+        <span>For informational purposes</span>
+    </footer>
+    <script>
+        const searchInput = document.getElementById("hospitalSearch");
+        const hospitalCards = document.querySelectorAll(".disease-grid .disease-card");
+
+        searchInput.addEventListener("input", function () {
+            const searchText = this.value.toLowerCase().trim();
+
+            hospitalCards.forEach(function (card) {
+                const hospitalName = card.querySelector("h3").textContent.toLowerCase();
+                const hospitalDetails = card.textContent.toLowerCase();
+
+                card.style.display = hospitalDetails.includes(searchText)
+                    ? ""
+                    : "none";
+            });
+        });
+    </script>
+
+</body>
+</html>

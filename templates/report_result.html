@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ module }} Report Analysis</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 850px; margin: 35px auto; padding: 0 18px; color: #1f2937; line-height: 1.5; }
+        .panel { border: 1px solid #d1d5db; border-radius: 12px; padding: 22px; margin: 18px 0; }
+        .warning { background: #fff7ed; border-color: #fed7aa; }
+        .result { background: #eff6ff; border-color: #bfdbfe; }
+        .error { background: #fef2f2; border-color: #fecaca; }
+        table { width: 100%; border-collapse: collapse; }
+        td, th { text-align: left; padding: 9px; border-bottom: 1px solid #e5e7eb; overflow-wrap: anywhere; }
+        a { display: inline-block; margin: 8px 12px 8px 0; }
+        .muted { color: #4b5563; font-size: .92rem; }
+    </style>
+</head>
+<body>
+    {% include "_userbar.html" %}
+    <h1>{{ module }} Report Analysis</h1>
+    {% if error %}<div class="panel error"><strong>Could not analyze report:</strong><br>{{ error }}</div>{% endif %}
+
+    {% if extracted %}
+        <div class="panel">
+            <h2>Values detected from report</h2>
+            <p class="muted">OCR can misread digits and units. Verify these values against the original report before using them.</p>
+            <table><thead><tr><th>Field</th><th>Detected value</th></tr></thead><tbody>
+            {% for key, value in extracted.items() %}<tr><td>{{ key }}</td><td>{{ value }}</td></tr>{% endfor %}
+            </tbody></table>
+        </div>
+    {% endif %}
+
+    {% if missing %}
+        <div class="panel warning">
+            <h2>More information is required</h2>
+            <p>{{ message }}</p>
+            <p><strong>Fields not detected:</strong> {{ missing | join(', ') }}</p>
+            <p>These fields are not guessed because an incorrect value can change the prediction. Return to the existing module and complete the manual form.</p>
+        </div>
+    {% endif %}
+
+    {% if prediction is not none %}
+        <div class="panel result">
+            <h2>Model prediction</h2>
+            <p><strong>{{ prediction_label }}</strong></p>
+            {% if confidence is not none %}<p>Model confidence: {{ confidence }}%</p>{% endif %}
+        {% include "_recommendations.html" %}</div>
+    {% endif %}
+
+    <a href="/{{ module | lower }}">← Back to {{ module }} module</a>
+    <a href="/">Back to Home</a>
+</body>
+</html>

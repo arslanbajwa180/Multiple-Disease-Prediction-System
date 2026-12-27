@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Health | Disease Prediction System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header class="topbar">
+        <a href="{{ url_for('home') }}" class="brand">
+            <span class="brand-icon">✚</span>
+            <span>AI Health<span class="brand-dot">.</span></span>
+        </a>
+        <span class="header-label">AI HEALTHCARE PLATFORM</span>
+        
+        <nav class="header-actions">
+            <a href="{{ url_for('directory') }}" class="header-label">
+                Doctor & Hospital Directory →
+            </a>
+            {% if current_user %}
+            <a href="{{ url_for('history') }}" class="header-label">
+                My History ({{ current_user['name'] }})
+            </a>
+            <a href="{{ url_for('logout') }}" class="primary-button">
+                Log out
+            </a>
+            {% else %}
+            <a href="{{ url_for('login') }}" class="header-label">
+                Login
+            </a>
+            <a href="{{ url_for('signup') }}" class="primary-button">
+                Sign Up
+            </a>
+            {% endif %}
+        </nav>
+
+    </header>
+    {% include "_flash.html" %}
+
+    <main class="dashboard">
+
+        <section class="hero">
+            <div class="hero-content">
+                <span class="eyebrow">SMARTER HEALTHCARE</span>
+
+                <h1>Your Health,<br>
+                    <span>Powered by AI.</span>
+                </h1>
+
+                <p>
+                    Explore AI-powered health screening tools and
+                    get preliminary predictions from health data
+                    or a chest X-ray image.
+                </p>
+
+                <a href="#disease-tools" class="primary-button">
+                    Explore Screening Tools <span>→</span>
+                </a>
+            </div>
+
+            <div class="hero-visual" aria-hidden="true">
+                <div class="visual-circle circle-one"></div>
+                <div class="visual-circle circle-two"></div>
+                <div class="medical-symbol">✚</div>
+                <div class="visual-caption">
+                    <span class="status-dot"></span>
+                    AI-POWERED SCREENING
+                </div>
+            </div>
+        </section>
+
+        <section class="section-heading" id="disease-tools">
+            <div>
+                <span class="eyebrow">YOUR SCREENING CENTER</span>
+                <h2>Choose a Screening Tool</h2>
+                <p>Select a module to get started.</p>
+            </div>
+            <span class="tool-count">05 MODULES</span>
+        </section>
+
+        <section class="disease-grid">
+
+            <a href="{{ url_for('diabetes') }}"
+               class="disease-card diabetes-card">
+                <div class="card-top">
+                    <span class="disease-icon">◉</span>
+                    <span class="card-arrow">↗</span>
+                </div>
+                <h3>Diabetes</h3>
+                <p>Screening based on health measurements.</p>
+                <span class="card-link">Open screening →</span>
+            </a>
+
+            <a href="{{ url_for('heart') }}"
+               class="disease-card heart-card">
+                <div class="card-top">
+                    <span class="disease-icon">♡</span>
+                    <span class="card-arrow">↗</span>
+                </div>
+                <h3>Heart Disease</h3>
+                <p>Explore a preliminary risk prediction.</p>
+                <span class="card-link">Open screening →</span>
+            </a>
+
+            <a href="{{ url_for('liver') }}"
+               class="disease-card liver-card">
+                <div class="card-top">
+                    <span class="disease-icon">◈</span>
+                    <span class="card-arrow">↗</span>
+                </div>
+                <h3>Liver Disease</h3>
+                <p>Screening based on selected health data.</p>
+                <span class="card-link">Open screening →</span>
+            </a>
+
+            <a href="{{ url_for('anemia') }}"
+               class="disease-card anemia-card">
+                <div class="card-top">
+                    <span class="disease-icon">✥</span>
+                    <span class="card-arrow">↗</span>
+                </div>
+                <h3>Anemia</h3>
+                <p>Explore a preliminary anemia prediction.</p>
+                <span class="card-link">Open screening →</span>
+            </a>
+
+            <a href="{{ url_for('pneumonia') }}"
+               class="disease-card pneumonia-card">
+                <div class="card-top">
+                    <span class="disease-icon">▧</span>
+                    <span class="card-arrow">↗</span>
+                </div>
+                <h3>Pneumonia</h3>
+                <p>Upload a chest X-ray for AI image analysis.</p>
+                <span class="card-link">Analyze X-ray →</span>
+            </a>
+
+        </section>
+
+
+    </main>
+
+    <footer class="footer">
+        <!-- <span>AI Health · Disease Prediction System</span>-->
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction History | AI Health</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .history-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; }
+        .history-table th, .history-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #e5e7eb; font-size: 14px; }
+        .history-table th { background: #f1f5f9; font-weight: 600; }
+        .tag-high { color: #b91c1c; font-weight: 600; }
+        .tag-low { color: #047857; font-weight: 600; }
+        .table-wrap { overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <a href="{{ url_for('home') }}" class="brand">
+            <span class="brand-icon">✚</span>
+            <span>AI Health<span class="brand-dot">.</span></span>
+        </a>
+        <nav class="header-actions">
+            <a href="{{ url_for('home') }}" class="header-label">Home</a>
+            <a href="{{ url_for('logout') }}" class="primary-button">Log out</a>
+        </nav>
+    </header>
+    {% include "_flash.html" %}
+    <main class="dashboard">
+        <section class="section-heading">
+            <div>
+                <span class="eyebrow">YOUR ACCOUNT</span>
+                <h2>Prediction History</h2>
+                <p>Results you obtained while logged in, newest first.</p>
+            </div>
+            <span class="tool-count">{{ '%02d' % rows|length }} RECORDS</span>
+        </section>
+        {% if rows %}
+        <div class="table-wrap">
+        <table class="history-table">
+            <thead><tr><th>Date (UTC)</th><th>Module</th><th>Input</th><th>Result</th><th>Confidence</th></tr></thead>
+            <tbody>
+            {% for r in rows %}
+                {% set high = r['result'] in ('1', 'Anemic', 'PNEUMONIA') %}
+                <tr>
+                    <td>{{ r['created_at'] }}</td>
+                    <td>{{ r['disease'] | title }}</td>
+                    <td>{{ r['source'] | title }}</td>
+                    <td class="{{ 'tag-high' if high else 'tag-low' }}">
+                        {% if r['result'] in ('0', '1') %}{{ 'Higher risk' if high else 'Lower risk' }}{% else %}{{ r['result'] }}{% endif %}
+                    </td>
+                    <td>{{ r['confidence'] }}%</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+        {% else %}
+            <p>No predictions yet. <a href="{{ url_for('home') }}">Choose a screening tool</a> to get started.</p>
+        {% endif %}
+        <section class="notice">
+            <span class="notice-icon">ⓘ</span>
+            <div><strong>Important information</strong>
+            <p>These are AI screening estimates, not medical diagnoses. Share them with a qualified healthcare professional.</p></div>
+        </section>
+    </main>
+</body>
+</html>

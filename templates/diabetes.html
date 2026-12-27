@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/diabetes.css') }}">
+</head>
+<body class="diabetes-page">
+    {% include "_userbar.html" %}
+    <h1>Diabetes Prediction</h1>
+
+    <p>
+        Enter your medical details to check your diabetes risk.
+    </p>
+
+    <form method="POST">
+        <label>Pregnancies:</label><br>
+        <input type="number" name="Pregnancies" value="{{ request.form.get('Pregnancies', '') }}" min="0" required>
+        <br><br>
+
+        <label>Glucose Level:</label><br>
+        <input type="number" name="Glucose" value="{{ request.form.get('Glucose', '') }}" min="0" step="any" required>
+        <br><br>
+
+        <label>Blood Pressure:</label><br>
+        <input type="number" name="BloodPressure" value="{{ request.form.get('BloodPressure', '') }}" min="0" step="any" required>
+        <br><br>
+
+        <label>Skin Thickness:</label><br>
+        <input type="number" name="SkinThickness" value="{{ request.form.get('SkinThickness', '') }}" min="0" step="any" required>
+        <br><br>
+
+        <label>Insulin Level:</label><br>
+        <input type="number" name="Insulin" value="{{ request.form.get('Insulin', '') }}" min="0" step="any" required>
+        <br><br>
+
+        <label>BMI:</label><br>
+        <input type="number" name="BMI" value="{{ request.form.get('BMI', '') }}" min="0" step="any" required>
+        <br><br>
+
+        <label>Diabetes Pedigree Function:</label><br>
+        <input type="number" name="DiabetesPedigreeFunction" value="{{ request.form.get('DiabetesPedigreeFunction', '') }}" min="0" step="any" required>
+        <br><br>
+
+        <label>Age:</label><br>
+        <input type="number" name="Age" value="{{ request.form.get('Age', '') }}" min="1" required>
+        <br><br>
+
+        <button type="submit">Check Diabetes Risk</button>
+    </form>
+
+    <br>
+    <a href="/">Back to Home</a>
+    
+
+{% if prediction is not none %}
+    <div class="result {% if prediction == 1 %}positive{% else %}negative{% endif %}">
+        {% if prediction == 1 %}
+            <h2>Prediction: Positive</h2>
+            <p>The model predicts a possible diabetes risk.</p>
+        {% else %}
+            <h2>Prediction: Negative</h2>
+            <p>The model predicts a lower likelihood of diabetes.</p>
+        {% endif %}
+
+        <p><strong>Model Confidence:</strong> {{ confidence }}%</p>
+        
+        {% include "_recommendations.html" %}
+
+    </div>
+{% endif %}
+
+{% if error %}
+    <p class="error">{{ error }}</p>
+{% endif %}
+
+
+
+
+    <section class="report-upload" style="margin:28px auto 18px;max-width:720px;padding:20px;border:1px solid #d5dce5;border-radius:12px;background:#f8fafc;">
+        <h2>Or Upload Medical Report</h2>
+        <p>Upload a clear JPG, PNG, or PDF report. The system will extract readable values and predict only when all required model inputs are available.</p>
+        <form method="POST" action="/upload-report/diabetes" enctype="multipart/form-data">
+            <label for="report_file_diabetes">Choose report file</label><br>
+            <input id="report_file_diabetes" type="file" name="report_file" accept=".jpg,.jpeg,.png,.pdf, image/jpeg,image/png,application/pdf" required>
+            <button type="submit" style="margin-top:12px;padding:10px 16px;cursor:pointer;">Analyze Report</button>
+        </form>
+        <small>Maximum file size: 15 MB. Please verify extracted values.</small>
+    </section>
+
+</body>
+</html>

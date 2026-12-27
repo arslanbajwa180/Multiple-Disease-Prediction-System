@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liver Disease Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/liver.css') }}">
+
+</head>
+<body class="liver-page">
+    {% include "_userbar.html" %}
+    <h1>Liver Disease Prediction</h1>
+
+    <p>
+        Enter the required medical values for a liver disease risk assessment.
+    </p>
+
+    <form method="POST">
+        <label>Age:</label><br>
+        <input type="number" name="age" value="{{ request.form.get('age', '') }}" min="1" required>
+        <br><br>
+
+        <label>Total Bilirubin:</label><br>
+        <input type="number" name="total_bilirubin" value="{{ request.form.get('total_bilirubin', '') }}" min="0" step="any" required>
+        <br><br>
+
+        <label>Direct Bilirubin:</label><br>
+        <input type="number" name="direct_bilirubin" value="{{ request.form.get('direct_bilirubin', '') }}" min="0" step="any" required>
+        <br><br>
+
+        <label>Alkaline Phosphotase:</label><br>
+        <input type="number" name="alkaline_phosphotase" value="{{ request.form.get('alkaline_phosphotase', '') }}" min="0" step="any" required>
+        <br><br>
+
+        <label>Alamine Aminotransferase (ALT):</label><br>
+        <input type="number" name="alt" value="{{ request.form.get('alt', '') }}" min="0" step="any" required>
+        <br><br>
+
+        <label>Aspartate Aminotransferase (AST):</label><br>
+        <input type="number" name="ast" value="{{ request.form.get('ast', '') }}" min="0" step="any" required>
+        <br><br>
+
+        <label>Total Proteins:</label><br>
+        <input type="number" name="total_proteins" value="{{ request.form.get('total_proteins', '') }}" min="0" step="any" required>
+        <br><br>
+
+        <label>Albumin:</label><br>
+        <input type="number" name="albumin" value="{{ request.form.get('albumin', '') }}" min="0" step="any" required>
+        <br><br>
+
+        <label>Albumin/Globulin Ratio:</label><br>
+        <input type="number" name="ag_ratio" value="{{ request.form.get('ag_ratio', '') }}" min="0" step="any" required>
+        <br><br>
+
+        <label>Gender:</label><br>
+        <select name="gender" required>
+            <option value="">Select Gender</option>
+            <option value="Male" {% if request.form.get('gender') == 'Male' %}selected{% endif %}>Male</option>
+            <option value="Female" {% if request.form.get('gender') == 'Female' %}selected{% endif %}>Female</option>
+        </select>
+        <br><br>
+
+        <button type="submit">Check Liver Disease Risk</button>
+    </form>
+
+    {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    {% if prediction is not none %}
+        <div class="result {% if prediction == 1 %}positive{% else %}negative{% endif %}">
+            {% if prediction == 1 %}
+                <h2>Higher Liver Disease Risk Detected</h2>
+            {% else %}
+                <h2>Lower Liver Disease Risk Predicted</h2>
+            {% endif %}
+
+            <p>Model confidence: {{ confidence }}%</p>
+        {% include "_recommendations.html" %}
+        </div>
+
+    {% endif %}
+
+    <br>
+    <a href="/">Back to Home</a>
+
+    <section class="report-upload" style="margin:28px auto 18px;max-width:720px;padding:20px;border:1px solid #d5dce5;border-radius:12px;background:#f8fafc;">
+        <h2>Or Upload Medical Report</h2>
+        <p>Upload a clear JPG, PNG, or PDF report. The system will extract readable values and predict only when all required model inputs are available.</p>
+        <form method="POST" action="/upload-report/liver" enctype="multipart/form-data">
+            <label for="report_file_liver">Choose report file</label><br>
+            <input id="report_file_liver" type="file" name="report_file" accept=".jpg,.jpeg,.png,.pdf, image/jpeg,image/png,application/pdf" required>
+            <button type="submit" style="margin-top:12px;padding:10px 16px;cursor:pointer;">Analyze Report</button>
+        </form>
+        <small>Maximum file size: 15 MB. Please verify extracted values.</small>
+    </section>
+
+</body>
+</html>

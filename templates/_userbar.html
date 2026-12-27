@@ -1,0 +1,11 @@
+{# Small login-status bar shown at the top of the screening pages. #}
+<div class="user-bar" style="display:flex;justify-content:flex-end;gap:14px;align-items:center;flex-wrap:wrap;
+     max-width:1100px;margin:0 auto;padding:10px 20px;font-size:14px;font-family:inherit;">
+    {% if current_user %}
+        <span>Logged in as <strong>{{ current_user['name'] }}</strong></span>
+        <a href="{{ url_for('history') }}">My History</a>
+        <a href="{{ url_for('logout') }}">Log out</a>
+    {% else %}
+        <span>Guest &mdash; <a href="{{ url_for('login', next=request.path) }}">log in</a> to save your results</span>
+    {% endif %}
+</div>
