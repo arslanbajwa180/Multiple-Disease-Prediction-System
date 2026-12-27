@@ -31,3 +31,7 @@ Thumbs.db
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Unnecessary test files
+datasets/anemia.xlsx
+ocr_test.png
